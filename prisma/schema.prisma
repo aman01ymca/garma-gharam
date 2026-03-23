@@ -1,0 +1,116 @@
+// Garma Gharam — Prisma Schema (SQLite compatible)
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Note: SQLite does not support native enums.
+// Role values: "CHEF" | "CUSTOMER"
+// DietType values: "VEG" | "NON_VEG" | "EGG"
+// OrderStatus values: "PENDING" | "CONFIRMED" | "PREPARING" | "READY" | "OUT_FOR_DELIVERY" | "DELIVERED" | "CANCELLED"
+// PaymentStatus values: "PENDING" | "PAID"
+// PaymentMethod values: "COD" | "ONLINE"
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  password     String
+  phone        String?
+  address      String?
+  city         String?
+  pincode      String?
+  role         String   @default("CUSTOMER")
+  profilePhoto String?
+  bio          String?
+  cuisines     String?
+  fssaiNumber  String?
+  deliveryRadius Int?
+  isVerified   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  dishes       Dish[]
+  orders       Order[]   @relation("CustomerOrders")
+  reviews      Review[]
+  sessions     Session[]
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Dish {
+  id                String   @id @default(cuid())
+  title             String
+  description       String
+  cuisine           String
+  dietType          String   @default("VEG")
+  price             Float
+  quantityAvailable Int      @default(10)
+  quantityOrdered   Int      @default(0)
+  photo             String?
+  isAvailableToday  Boolean  @default(true)
+  availableFrom     String?
+  availableTill     String?
+  chefId            String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  chef              User        @relation(fields: [chefId], references: [id], onDelete: Cascade)
+  orderItems        OrderItem[]
+  reviews           Review[]
+}
+
+model Order {
+  id                   String   @id @default(cuid())
+  customerId           String
+  status               String   @default("PENDING")
+  totalAmount          Float
+  deliveryAddress      String
+  deliveryInstructions String?
+  paymentStatus        String   @default("PENDING")
+  paymentMethod        String   @default("COD")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  customer             User        @relation("CustomerOrders", fields: [customerId], references: [id], onDelete: Cascade)
+  orderItems           OrderItem[]
+  reviews              Review[]
+}
+
+model OrderItem {
+  id           String @id @default(cuid())
+  orderId      String
+  dishId       String
+  quantity     Int
+  priceAtOrder Float
+
+  order        Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  dish         Dish   @relation(fields: [dishId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  rating     Int
+  comment    String?
+  customerId String
+  dishId     String
+  orderId    String
+  createdAt  DateTime @default(now())
+
+  customer   User   @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  dish       Dish   @relation(fields: [dishId], references: [id], onDelete: Cascade)
+  order      Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}

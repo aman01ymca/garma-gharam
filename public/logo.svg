@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="130" viewBox="0 0 400 130">
+
+  <!-- Steam wisps -->
+  <path d="M76 52 Q71 41 76 30 Q81 19 76 8"  fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M93 48 Q88 35 93 22 Q98 9 93 -4"  fill="none" stroke="#BAE6FD" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+  <path d="M110 52 Q105 41 110 30 Q115 19 110 8" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Lid knob -->
+  <ellipse cx="93" cy="56" rx="8" ry="5" fill="#0EA5E9"/>
+  <ellipse cx="93" cy="53" rx="5" ry="4" fill="#38BDF8"/>
+
+  <!-- Pot lid -->
+  <rect x="55" y="60" width="76" height="13" rx="6.5" fill="#0EA5E9"/>
+
+  <!-- Pot rim -->
+  <rect x="49" y="70" width="88" height="8" rx="4" fill="#ffffff" opacity="0.35"/>
+
+  <!-- Pot handles -->
+  <rect x="37" y="76" width="16" height="11" rx="5.5" fill="#ffffff" opacity="0.35"/>
+  <rect x="133" y="76" width="16" height="11" rx="5.5" fill="#ffffff" opacity="0.35"/>
+
+  <!-- Pot body -->
+  <rect x="53" y="75" width="80" height="44" rx="12" fill="#ffffff" opacity="0.18"/>
+  <rect x="53" y="75" width="80" height="44" rx="12" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Pot base line -->
+  <rect x="60" y="115" width="66" height="4" rx="2" fill="#0EA5E9" opacity="0.45"/>
+
+  <!-- Wordmark: Garma -->
+  <text
+    x="168" y="80"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="34"
+    font-weight="700"
+    fill="#ffffff"
+    letter-spacing="-0.5">Garma</text>
+
+  <!-- Wordmark: Gharam -->
+  <text
+    x="168" y="114"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="34"
+    font-weight="700"
+    fill="#7DD3FC"
+    letter-spacing="-0.5">Gharam</text>
+
+  <!-- Hindi name -->
+  <text
+    x="168" y="126"
+    font-family="Arial, sans-serif"
+    font-size="9"
+    font-weight="600"
+    fill="#BBF7D0"
+    opacity="0.85">गरमा घरम  ·  गर्म और घर से</text>
+
+</svg>
